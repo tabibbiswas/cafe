@@ -1,0 +1,251 @@
+<title>Little Ember café</title>
+<meta name="claude:search" content="A landing page for Little Ember, a made-up coffee shop, in a warm dark editorial style. The hero shows a large illustrated iced drink that changes, with the background colour and giant faded name, when you pick another drink. Below are seasonal favourites, a cosy story section, the full menu in US dollars, opening hours and a newsletter footer. A sample café website for a portfolio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a premium café, warm and moody, as in the person's references
+   IDEA a café's drinks board come to life: pick a drink and the whole hero changes to it
+   PICTURE a big illustrated iced drink in the centre with a giant faded name behind it
+   COLOUR espresso dark hero that shifts per drink, cream #f4ece2 sections, caramel #c8915a accent
+   TYPE Playfair Display + Jost
+   LAYOUT laptop: title left, cup centre, picker right; phone: title, cup, picker, button */
+:root{color-scheme:light dark;--bg:light-dark(#f4ece2,#17100b);--ink:light-dark(#2b1d14,#f1e6da);--soft:light-dark(#6e5a4b,#bfae9f);--card:light-dark(#fffaf4,#211710);--line:light-dark(#e3d5c5,#3a2a1f);--car:#c8915a;--dark:#1b120c;--hero:#2a1a11}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.08;margin:0}
+a{color:inherit}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,6vw,96px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;font-weight:500;text-decoration:none;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn.light{background:#f4ece2;color:#1b120c}
+.btn.light:hover{background:#fff}
+.btn.dark{background:#2b1d14;color:#f4ece2}
+.btn.dark:hover{background:#4a3324}
+.btn.out{color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.hero{background:var(--hero);color:#f4ece2;transition:background .6s;position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.09),transparent 55%);pointer-events:none}
+nav{position:relative;z-index:3;padding-block:20px}
+nav .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{font-size:26px;text-decoration:none}
+nav .links{display:flex;gap:26px;margin-left:auto;font-size:15px}
+nav .links a{text-decoration:none;opacity:.75}
+nav .links a:hover,nav .links a.on{opacity:1}
+.ghost{position:absolute;left:0;right:0;top:120px;white-space:nowrap;font:500 clamp(90px,15vw,220px)/1 "Playfair Display",serif;color:rgba(255,255,255,.06);text-align:center;pointer-events:none;z-index:1;transition:opacity .4s}
+.stage{position:relative;z-index:2;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);padding-bottom:48px}
+.stage h1{font-size:clamp(38px,4.6vw,58px)}
+.stage .desc{color:#d9c8b8;max-width:24em;margin:16px 0 22px}
+.price{font:500 28px "Playfair Display",serif;margin-right:14px;color:var(--car)}
+.order{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.cupbox{position:relative;height:clamp(340px,46vw,520px)}
+.cupbox svg{position:absolute;inset:0;width:100%;height:100%}
+.fade{transition:opacity .35s,transform .35s}
+.fade.out{opacity:0;transform:translateY(10px)}
+.side h3{font-style:italic;font-size:24px}
+.side p{color:#d9c8b8;font-size:15px;margin:8px 0 18px;max-width:20em}
+.picks{display:flex;gap:10px;flex-wrap:wrap}
+.pick{width:64px;height:84px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);cursor:pointer;padding:4px}
+.pick[aria-pressed=true]{border-color:var(--car);background:rgba(255,255,255,.14)}
+.pick:hover{background:rgba(255,255,255,.12)}
+.pick svg{width:100%;height:100%}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:#d9c8b8}
+.stats b{display:block;font:500 26px "Playfair Display",serif;color:#f4ece2}
+.sec-h{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:32px}
+.sec-h h2{font-size:clamp(34px,4.4vw,52px)}
+.sec-h p{margin:0;max-width:30em;color:var(--soft)}
+.favs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.fav{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.fav .pic{height:190px;background:#3a271b}
+.fav .pic svg{width:100%;height:100%;display:block}
+.fav .body{padding:16px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.fav h3{font-size:21px}
+.fav small{grid-column:1;color:var(--soft);font-size:14px}
+.fav .p{grid-row:1/3;grid-column:2;font:500 22px "Playfair Display",serif;color:var(--car);white-space:nowrap}
+.space{background:var(--dark);color:#f4ece2}
+.space .wrap{display:grid;gap:32px;grid-template-columns:minmax(0,1fr);align-items:center}
+.space h2{font-size:clamp(36px,4.6vw,56px);margin-bottom:16px}
+.space p{color:#d9c8b8;max-width:32em}
+.room{height:clamp(300px,36vw,440px);border-radius:26px;overflow:hidden}
+.room svg{width:100%;height:100%;display:block}
+.perks{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));padding-block:36px;border-bottom:1px solid var(--line)}
+.perk{display:flex;gap:14px;align-items:flex-start}
+.perk svg{flex:none;width:36px;height:36px;stroke:var(--car);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.perk b{display:block;font-weight:600}
+.perk span{color:var(--soft);font-size:14px}
+.cols{display:grid;gap:28px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cols h3{font-size:26px;margin-bottom:8px;font-style:italic}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item b{font-weight:500;font-size:17px}
+.item .p{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item small{grid-column:1/-1;color:var(--soft);font-size:14px}
+.visit .wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.visit h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:14px}
+.addr{font-size:17px;line-height:1.8;margin-bottom:20px;color:var(--soft)}
+.addr b{color:var(--ink);font-size:19px;display:block}
+.hours{width:100%;border-collapse:collapse;font-size:17px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+footer{background:var(--dark);color:#d9c8b8;font-size:14px}
+footer .top{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+footer .logo{color:#f4ece2;font-size:30px}
+footer h3{color:#f4ece2;font-size:24px;margin-bottom:10px}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1 1 220px;min-height:46px;border-radius:999px;border:1px solid #5a4434;background:transparent;color:#f4ece2;padding:0 18px;font:16px Jost,sans-serif}
+#thanks{color:var(--car);margin:10px 0 0}
+.base{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;margin-top:36px;padding-top:20px;border-top:1px solid #3a2a1f}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.9fr);align-items:center}.space .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .top{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+@media(max-width:899px){.cupbox{order:-1}.ghost{top:90px}}
+@media(max-width:600px){nav .links{display:none}nav .btn{margin-left:auto;min-height:40px}.pick{width:56px;height:74px}}
+@media(prefers-reduced-motion:reduce){.hero,.fade{transition:none}}
+</style>
+
+<header class="hero pad" id="top">
+  <nav><div class="wrap">
+    <a class="logo" href="#top">Little Ember</a>
+    <div class="links"><a class="on" href="#top">Home</a><a href="#favs">Favourites</a><a href="#menu">Menu</a><a href="#visit">Visit</a></div>
+    <a class="btn light" href="#visit">Order ahead</a>
+  </div></nav>
+  <div class="ghost" id="ghost" aria-hidden="true"></div>
+  <div class="wrap stage">
+    <div class="fade" id="txt">
+      <h1 id="name"></h1>
+      <p class="desc" id="desc"></p>
+      <div class="order"><span class="price" id="price"></span><a class="btn light" href="#visit">Order now</a></div>
+      <div class="stats"><div><b>10k+</b>happy regulars</div><div><b>4.9</b>average rating</div><div><b>7am</b>doors open</div></div>
+    </div>
+    <div class="cupbox"><svg id="cup" class="fade" viewBox="0 0 300 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Selected drink"></svg></div>
+    <div class="side">
+      <h3>Slow brewed, served cold</h3>
+      <p>Small-batch beans and fresh milk over clear ice, made to order and never rushed.</p>
+      <div class="picks" id="picks"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band pad" id="favs"><div class="wrap">
+  <div class="sec-h"><h2>Seasonal favourites</h2><p>Crafted with care using the finest ingredients. All prices in US dollars.</p></div>
+  <div class="favs" id="favlist"></div>
+</div></section>
+
+<section class="space band pad"><div class="wrap">
+  <div>
+    <h2>A space for good people</h2>
+    <p>Little Ember is more than a coffee shop. It is a warm corner with soft light, slow music and big windows, made for long conversations, quiet reading and the occasional laptop day.</p>
+    <p>We roast twice a week, bake every pastry before sunrise and still know most of our regulars by name.</p>
+    <a class="btn out" href="#visit" style="margin-top:12px">Our story</a>
+  </div>
+  <div class="room"><svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c98b"/><stop offset="1" stop-color="#c8915a"/></linearGradient><radialGradient id="glow" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#f3c98b" stop-opacity=".45"/><stop offset="1" stop-color="#f3c98b" stop-opacity="0"/></radialGradient></defs>
+    <rect width="600" height="440" fill="#3a271b"/>
+    <rect x="60" y="40" width="300" height="250" rx="6" fill="url(#win)"/>
+    <path d="M210 40v250M60 165h300" stroke="#3a271b" stroke-width="10"/>
+    <rect x="0" y="300" width="600" height="140" fill="#2a1a11"/>
+    <rect width="600" height="440" fill="url(#glow)"/>
+    <path d="M470 0v90" stroke="#1b120c" stroke-width="3"/><path d="M440 90h60l-12 34h-36z" fill="#1b120c"/><ellipse cx="470" cy="130" rx="40" ry="10" fill="#f3c98b" opacity=".5"/>
+    <rect x="410" y="210" width="44" height="60" rx="6" fill="#8a5a3a"/>
+    <g fill="#4f6b3a"><ellipse cx="420" cy="190" rx="16" ry="34" transform="rotate(-25 420 190)"/><ellipse cx="446" cy="180" rx="16" ry="38" transform="rotate(20 446 180)"/><ellipse cx="432" cy="170" rx="13" ry="40"/></g>
+    <rect x="120" y="296" width="330" height="16" rx="4" fill="#7a4e31"/>
+    <path d="M150 312v110M420 312v110" stroke="#5a3a24" stroke-width="12"/>
+    <path d="M230 276h44l-5 20h-34z" fill="#f4ece2"/><path d="M274 282c12 0 12 12 0 12" stroke="#f4ece2" stroke-width="4" fill="none"/>
+    <rect x="300" y="284" width="60" height="12" rx="2" fill="#c8915a"/><rect x="306" y="276" width="50" height="9" rx="2" fill="#e8d6c1"/>
+    <path d="M240 266c-6-12 6-18 0-30M258 266c-6-12 6-18 0-30" stroke="#f4ece2" stroke-width="3" fill="none" opacity=".4" stroke-linecap="round"/>
+  </svg></div>
+</div></section>
+
+<section class="pad"><div class="wrap perks">
+  <div class="perk"><svg viewBox="0 0 36 36"><path d="M18 4c-6 6-9 11-9 16a9 9 0 0018 0c0-5-3-10-9-16z"/></svg><div><b>Sustainably sourced</b><span>Direct from two family farms</span></div></div>
+  <div class="perk"><svg viewBox="0 0 36 36"><path d="M8 28h20M10 28V14l8-8 8 8v14"/><path d="M15 28v-7h6v7"/></svg><div><b>Locally roasted</b><span>Small batches, twice a week</span></div></div>
+  <div class="perk"><svg viewBox="0 0 36 36"><path d="M6 20h24v4a6 6 0 01-6 6H12a6 6 0 01-6-6z"/><path d="M10 20v-6h16v6"/></svg><div><b>Cosy spaces</b><span>Window seats and quiet corners</span></div></div>
+  <div class="perk"><svg viewBox="0 0 36 36"><path d="M9 12h18l-2 18H11z"/><path d="M13 12l1-6h8l1 6"/></svg><div><b>Takeaway ready</b><span>Order ahead, skip the line</span></div></div>
+</div></section>
+
+<section class="band pad" id="menu"><div class="wrap">
+  <div class="sec-h"><h2>The full menu</h2><p>Swap in oat, almond or soy milk on any drink at no extra cost.</p></div>
+  <div class="cols" id="cols"></div>
+</div></section>
+
+<section class="visit band pad" id="visit" style="padding-top:0"><div class="wrap">
+  <div>
+    <h2>Come say hi</h2>
+    <div class="addr"><b>Little Ember Coffee</b>482 Alder Street, Portland, OR 97205<br>(503) 555-0148 · hello@littleember.cafe</div>
+    <div class="order"><a class="btn dark" href="#visit">Reserve a table</a><a class="btn out" href="#visit">Get directions</a></div>
+  </div>
+  <div style="overflow-x:auto"><table class="hours"><tbody>
+    <tr><td>Monday to Friday</td><td>7:00am – 7:00pm</td></tr>
+    <tr><td>Saturday</td><td>8:00am – 7:00pm</td></tr>
+    <tr><td>Sunday</td><td>8:00am – 5:00pm</td></tr>
+    <tr><td>Kitchen closes</td><td>1 hour before</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<footer class="band pad"><div class="wrap">
+  <div class="top">
+    <div><a class="logo" href="#top">Little Ember</a><p>Good coffee, warm bread and slow mornings since 2019.</p></div>
+    <div><h3>Join our newsletter</h3><p>New seasonal drinks and a free pastry on your birthday.</p>
+      <form id="news"><input id="email" type="email" required placeholder="Email address" aria-label="Email address"><button class="btn light" type="submit">Subscribe</button></form>
+      <p id="thanks" hidden>Thanks! You're on the list.</p></div>
+  </div>
+  <div class="base"><span>© 2026 Little Ember Coffee · Instagram @littleembercafe</span><span>Concept design: Little Ember is a fictional café made for a portfolio.</span></div>
+</div></footer>
+
+<script>
+{
+const drinks=[
+  {n:"Iced Latte & Double Espresso",s:"Iced Latte",p:5.25,d:"Two shots of house espresso poured over fresh milk and clear ice. Silky, balanced and gently sweet.",bg:"#2a1a11",top:"#6b3a1f",mid:"#b0784a",low:"#efe3d3",g:"bean"},
+  {n:"Iced Matcha & Ceremonial Green",s:"Iced Matcha",p:5.75,d:"Stone-ground ceremonial matcha whisked smooth and layered over cold oat milk.",bg:"#142318",top:"#3f7a34",mid:"#8dbb5e",low:"#eef0df",g:"leaf"},
+  {n:"Iced Mocha & Dark Chocolate",s:"Iced Mocha",p:5.95,d:"Rich dark chocolate, double espresso and cold milk, finished with cocoa-dusted cream.",bg:"#24120f",top:"#3a1a10",mid:"#7a4128",low:"#e6d2c0",g:"bean"},
+  {n:"Strawberry Cream Cold Brew",s:"Strawberry Brew",p:6.25,d:"Eighteen-hour cold brew over strawberry purée with a soft vanilla cream top.",bg:"#2d1216",top:"#4a2414",mid:"#d4505e",low:"#f4d6d6",g:"berry"}
+];
+const usd=n=>'$'+n.toFixed(2);
+const cup=(x,id,small)=>{
+  const ice=small?'':[[105,175,-8],[160,200,10],[120,245,6],[170,270,-6],[110,310,12]].map(([a,b,r])=>`<rect x="${a}" y="${b}" width="38" height="34" rx="7" transform="rotate(${r} ${a+19} ${b+17})" fill="#fff" opacity=".22" stroke="#fff" stroke-opacity=".35"/>`).join('');
+  const gar=x.g=='leaf'?`<path d="M150 98c-14-20 4-34 22-30-2 18-10 28-22 30z" fill="#5f9a3e"/><path d="M146 100c10-14 30-12 36 0-14 8-26 6-36 0z" fill="#7cb84f"/>`:x.g=='berry'?`<path d="M150 70c16 0 24 14 18 28-6 12-30 12-36 0-6-14 2-28 18-28z" fill="#d4323f"/><path d="M140 70l10 8 10-8-10-6z" fill="#5f9a3e"/>`:`<ellipse cx="140" cy="92" rx="10" ry="7" fill="#4a2414"/><ellipse cx="162" cy="88" rx="10" ry="7" fill="#4a2414"/><ellipse cx="152" cy="98" rx="10" ry="7" fill="#5a2e18"/>`;
+  return `<defs><linearGradient id="lq${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${x.top}"/><stop offset=".45" stop-color="${x.mid}"/><stop offset=".62" stop-color="${x.low}"/><stop offset="1" stop-color="${x.low}"/></linearGradient><clipPath id="cl${id}"><path d="M78 140h144l-16 250c-1 12-10 20-22 20h-68c-12 0-21-8-22-20z"/></clipPath></defs>
+  ${small?'':'<ellipse cx="150" cy="412" rx="90" ry="8" fill="#000" opacity=".35"/>'}
+  <path d="M175 40l-14 120" stroke="${x.mid}" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+  <g clip-path="url(#cl${id})"><rect x="70" y="150" width="160" height="270" fill="url(#lq${id})"/><path d="M70 250c30-16 50 18 80 2s50-14 80 4v20H70z" fill="${x.mid}" opacity=".55"/>${ice}</g>
+  <path d="M78 140h144l-16 250c-1 12-10 20-22 20h-68c-12 0-21-8-22-20z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+  <path d="M92 150l12 230" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
+  <rect x="70" y="128" width="160" height="16" rx="6" fill="#fff" opacity=".85"/>
+  <path d="M82 130c-4-26 20-30 26-34 4-18 30-26 42-14 12-12 38-4 42 14 6 4 30 8 26 34z" fill="#fbf5ec"/>
+  <path d="M100 112c14 6 30 4 40-4M160 108c12 8 26 8 38 2" stroke="#e8dccb" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${gar}`;
+};
+let cur=0;
+const $=id=>document.getElementById(id);
+const show=(i,anim)=>{
+  cur=i;const x=drinks[i];
+  const apply=()=>{
+    $('name').textContent=x.n;$('desc').textContent=x.d;$('price').textContent=usd(x.p);
+    $('cup').innerHTML=cup(x,'m',false);$('ghost').textContent=x.s+' · '+x.s;
+    document.querySelector('.hero').style.setProperty('--hero',x.bg);
+    document.querySelectorAll('.pick').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+    $('txt').classList.remove('out');$('cup').classList.remove('out');
+  };
+  if(anim){$('txt').classList.add('out');$('cup').classList.add('out');setTimeout(apply,300)}else apply();
+};
+$('picks').innerHTML=drinks.map((x,i)=>`<button class="pick" aria-label="${x.s}" aria-pressed="false"><svg viewBox="60 30 180 390">${cup(x,'t'+i,true)}</svg></button>`).join('');
+document.querySelectorAll('.pick').forEach((b,i)=>b.addEventListener('click',()=>{if(i!=cur)show(i,true)}));
+show(0,false);
+
+const art={
+  latte:`<rect width="300" height="190" fill="#3a271b"/><ellipse cx="150" cy="105" rx="92" ry="62" fill="#f4ece2"/><ellipse cx="150" cy="100" rx="66" ry="44" fill="#9b6338"/><path d="M150 128c-26-16-34-30-22-40 8-6 18-2 22 6 4-8 14-12 22-6 12 10 4 24-22 40z" fill="#f4ece2"/><path d="M236 104c24 0 24 22 0 22" stroke="#f4ece2" stroke-width="8" fill="none"/>`,
+  iced:`<rect width="300" height="190" fill="#4a3324"/>`+'<g transform="translate(100 8) scale(.42)">'+cup(drinks[0],'f1',true)+'</g>',
+  toast:`<rect width="300" height="190" fill="#2f2a1c"/><ellipse cx="150" cy="120" rx="120" ry="44" fill="#e8dccb"/><path d="M70 90c0-26 30-34 80-34s80 8 80 34v40H70z" fill="#c8915a"/><path d="M82 92c10-18 120-18 136 0-8 22-128 22-136 0z" fill="#7da24a"/><circle cx="120" cy="88" r="9" fill="#fff"/><circle cx="120" cy="88" r="4" fill="#f2b43a"/><g fill="#c0392b"><circle cx="160" cy="84" r="2.5"/><circle cx="178" cy="92" r="2.5"/><circle cx="140" cy="96" r="2.5"/></g>`,
+  croissant:`<rect width="300" height="190" fill="#3a271b"/><ellipse cx="150" cy="140" rx="110" ry="20" fill="#000" opacity=".25"/><path d="M60 120c10-50 60-76 90-76s80 26 90 76c-20-6-30-10-40-24-12 14-30 18-50 18s-38-4-50-18c-10 14-20 18-40 24z" fill="#d99a4e"/><path d="M100 96c10 14 20 20 30 22M150 70v44M200 96c-10 14-20 20-30 22" stroke="#a8642a" stroke-width="5" fill="none" stroke-linecap="round"/>`
+};
+const favs=[["Classic Latte","Velvety espresso and milk",4.75,"latte"],["Iced Vanilla","Cold brew, vanilla bean",5.25,"iced"],["Avocado Toast","Sourdough, poached egg",9.50,"toast"],["Almond Croissant","Baked fresh every morning",4.25,"croissant"]];
+$('favlist').innerHTML=favs.map(([n,d,p,a])=>`<article class="fav"><div class="pic"><svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice">${art[a]}</svg></div><div class="body"><h3>${n}</h3><small>${d}</small><span class="p">${usd(p)}</span></div></article>`).join('');
+
+const menu={
+  "Coffee":[["Espresso",3.00,"Double shot of our house blend"],["Cappuccino",4.50,"Equal parts espresso, milk and foam"],["Ember Latte",5.25,"Honey, cinnamon and a pinch of sea salt"],["Cold Brew",4.75,"Steeped for 18 hours, served over ice"],["Mocha",5.50,"Espresso, dark chocolate, steamed milk"]],
+  "Not coffee":[["Chai Latte",4.95,"Spiced black tea with steamed milk"],["Matcha Latte",5.25,"Ceremonial grade, lightly sweet"],["Hot Chocolate",4.25,"With a toasted marshmallow"],["Fresh Lemonade",3.75,"Squeezed every morning"]],
+  "Bakery & kitchen":[["Cinnamon Bun",4.50,"Our family recipe, baked at 5am"],["Butter Croissant",3.75,"Flaky, golden, still warm"],["Avocado Toast",9.50,"Sourdough, chili, lime, soft egg"],["Blueberry Muffin",3.95,"Crumble top, real berries"],["Grilled Cheese",8.75,"Cheddar and gruyère on sourdough"]]
+};
+$('cols').innerHTML=Object.entries(menu).map(([c,items])=>`<div><h3>${c}</h3>${items.map(([n,p,d])=>`<div class="item"><b>${n}</b><span class="p">${usd(p)}</span><small>${d}</small></div>`).join('')}</div>`).join('');
+
+$('news').addEventListener('submit',e=>{e.preventDefault();$('thanks').hidden=false;$('email').value=''});
+}
+</script>
